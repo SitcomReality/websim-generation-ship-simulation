@@ -44,6 +44,14 @@ class Game {
     
     // Initial setup
     this.initialize();
+    
+    // For debugging
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'c') {
+        this.characterManager.createCharacter();
+        console.log('New character created');
+      }
+    });
   }
   
   initialize() {
@@ -85,4 +93,3 @@ document.addEventListener('DOMContentLoaded', () => {
   const game = new Game();
   window.game = game; // For debugging
 });
-

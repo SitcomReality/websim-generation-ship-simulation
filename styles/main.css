@@ -18,6 +18,10 @@ body {
   overflow: hidden;
 }
 
+canvas {
+  display: block;
+}
+
 #ui-overlay {
   position: absolute;
   top: 0;
@@ -109,4 +113,3 @@ button:hover {
 .negative {
   background-color: #F44336;
 }
-

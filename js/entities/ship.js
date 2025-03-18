@@ -29,7 +29,7 @@ export class Ship {
     
     // Draw the outer hull
     graphics.beginFill(0x1a1a2e);
-    graphics.drawRoundedRect(0, 0, this.width, this.height, 0);
+    graphics.drawRoundedRect(0, 0, this.width, this.height, 20);
     graphics.endFill();
     
     // Add some details to the hull
@@ -83,12 +83,12 @@ export class Ship {
     
     // Room background
     const background = new PIXI.Graphics();
-    background.beginFill(0x2a2a3e, 0.5);
+    background.beginFill(0x2a2a3e, 0.7);
     background.drawRect(0, 0, width, height);
     background.endFill();
     
     // Room details
-    background.lineStyle(1, 0x4a4a6e, 0.7);
+    background.lineStyle(1, 0x4a4a6e, 0.9);
     background.drawRect(5, 5, width - 10, height - 10);
     
     // Room ID label for debugging
@@ -151,4 +151,3 @@ export class Ship {
     }
   }
 }
-

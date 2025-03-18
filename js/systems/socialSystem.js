@@ -55,7 +55,7 @@ export class SocialSystem {
     this.game.ship.container.addChild(visual);
     
     // Update visual in animation frame
-    this.game.app.ticker.add(() => {
+    const updateVisual = () => {
       if (!interaction.visual) return;
       
       // Get current positions
@@ -94,7 +94,7 @@ export class SocialSystem {
         emoji.x = midX;
         emoji.y = midY;
         emoji.anchor.set(0.5);
-        visual.addChild(emoji);
+        this.game.ship.container.addChild(emoji);
         
         // Animate and remove after a moment
         gsap.to(emoji, {
@@ -104,7 +104,12 @@ export class SocialSystem {
           onComplete: () => emoji.destroy()
         });
       }
-    });
+    };
+    
+    const updateId = this.game.app.ticker.add(updateVisual);
+    
+    // Store the ticker ID for cleanup
+    interaction.visualUpdateId = updateId;
   }
   
   endInteraction(interaction) {
@@ -126,6 +131,11 @@ export class SocialSystem {
     if (interaction.visual) {
       interaction.visual.destroy();
       interaction.visual = null;
+    }
+    
+    // Remove the ticker update
+    if (interaction.visualUpdateId !== undefined) {
+      this.game.app.ticker.remove(interaction.visualUpdateId);
     }
     
     // Remove from active interactions
