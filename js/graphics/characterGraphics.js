@@ -213,6 +213,25 @@ export class CharacterGraphics {
     this.container.scale.x = direction * Math.abs(this.container.scale.x);
   }
   
+  animateExpression() {
+    // Subtle eye movement to make characters feel more alive
+    const blinkTime = Math.random() * 3000 + 1000;
+    setTimeout(() => {
+      this.leftEye.visible = false;
+      this.rightEye.visible = false;
+      this.leftPupil.visible = false;
+      this.rightPupil.visible = false;
+      
+      setTimeout(() => {
+        this.leftEye.visible = true;
+        this.rightEye.visible = true;
+        this.leftPupil.visible = true;
+        this.rightPupil.visible = true;
+        this.animateExpression();
+      }, 150);
+    }, blinkTime);
+  }
+  
   setExpression(emotion) {
     // Update eyes and brows
     this.updateEyesForEmotion(emotion);
@@ -340,4 +359,3 @@ export class CharacterGraphics {
     this.container.destroy({ children: true });
   }
 }
-

@@ -39,10 +39,72 @@ export class SocialSystem {
     character1.graphics.showInteractingState(true);
     character2.graphics.showInteractingState(true);
     
+    // Add visual connection between characters
+    this.createInteractionVisual(character1, character2, interaction);
+    
     // Add to active interactions
     this.activeInteractions.push(interaction);
     
     return interaction;
+  }
+  
+  createInteractionVisual(character1, character2, interaction) {
+    // Create a visual connection between interacting characters
+    const visual = new PIXI.Graphics();
+    interaction.visual = visual;
+    this.game.ship.container.addChild(visual);
+    
+    // Update visual in animation frame
+    this.game.app.ticker.add(() => {
+      if (!interaction.visual) return;
+      
+      // Get current positions
+      const x1 = character1.x;
+      const y1 = character1.y - 40; // Above head
+      const x2 = character2.x;
+      const y2 = character2.y - 40;
+      
+      // Draw connection
+      visual.clear();
+      
+      // Get relationship values for color
+      const rel1 = character1.relationships[character2.id] || 0;
+      const rel2 = character2.relationships[character1.id] || 0;
+      const avgRel = (rel1 + rel2) / 2;
+      
+      // Color based on relationship
+      let color;
+      if (avgRel > 30) color = 0x4CAF50; // Green for positive
+      else if (avgRel < -30) color = 0xF44336; // Red for negative
+      else color = 0xFFC107; // Yellow for neutral
+      
+      visual.lineStyle(2, color, 0.6);
+      visual.moveTo(x1, y1);
+      
+      // Curved connection with social bubbles
+      const midX = (x1 + x2) / 2;
+      const midY = Math.min(y1, y2) - 20;
+      visual.bezierCurveTo(midX, midY, midX, midY, x2, y2);
+      
+      // Add floating emojis/symbols based on relationship
+      if (Math.random() < 0.05) { // Occasionally show emojis
+        const emoji = new PIXI.Text(avgRel > 20 ? "❤️" : avgRel < -20 ? "💢" : "💬", {
+          fontSize: 16
+        });
+        emoji.x = midX;
+        emoji.y = midY;
+        emoji.anchor.set(0.5);
+        visual.addChild(emoji);
+        
+        // Animate and remove after a moment
+        gsap.to(emoji, {
+          y: midY - 20,
+          alpha: 0,
+          duration: 2,
+          onComplete: () => emoji.destroy()
+        });
+      }
+    });
   }
   
   endInteraction(interaction) {
@@ -59,6 +121,12 @@ export class SocialSystem {
     // Hide interaction indicators
     char1.graphics.showInteractingState(false);
     char2.graphics.showInteractingState(false);
+    
+    // Remove visual connection
+    if (interaction.visual) {
+      interaction.visual.destroy();
+      interaction.visual = null;
+    }
     
     // Remove from active interactions
     const index = this.activeInteractions.findIndex(i => i.id === interaction.id);
@@ -206,4 +274,3 @@ export class SocialSystem {
     });
   }
 }
-
