@@ -1,4 +1,3 @@
-import * as PIXI from 'pixi.js';
 import { config } from '../../config.js';
 
 export class CharacterGraphics {
@@ -211,25 +210,6 @@ export class CharacterGraphics {
   setDirection(direction) {
     // Flip the container based on direction
     this.container.scale.x = direction * Math.abs(this.container.scale.x);
-  }
-  
-  animateExpression() {
-    // Subtle eye movement to make characters feel more alive
-    const blinkTime = Math.random() * 3000 + 1000;
-    setTimeout(() => {
-      this.leftEye.visible = false;
-      this.rightEye.visible = false;
-      this.leftPupil.visible = false;
-      this.rightPupil.visible = false;
-      
-      setTimeout(() => {
-        this.leftEye.visible = true;
-        this.rightEye.visible = true;
-        this.leftPupil.visible = true;
-        this.rightPupil.visible = true;
-        this.animateExpression();
-      }, 150);
-    }, blinkTime);
   }
   
   setExpression(emotion) {

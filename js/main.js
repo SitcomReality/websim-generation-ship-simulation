@@ -1,4 +1,3 @@
-import * as PIXI from 'pixi.js';
 import { config } from '../config.js';
 import { Ship } from './entities/ship.js';
 import { CharacterManager } from './managers/characterManager.js';
@@ -44,14 +43,6 @@ class Game {
     
     // Initial setup
     this.initialize();
-    
-    // For debugging
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'c') {
-        this.characterManager.createCharacter();
-        console.log('New character created');
-      }
-    });
   }
   
   initialize() {

@@ -41,9 +41,6 @@ export class Character {
     this.graphics = new CharacterGraphics(this);
     this.container.addChild(this.graphics.container);
     
-    // Start blinking animation
-    this.graphics.animateExpression();
-    
     // Expression handler for emotional display
     this.expressionHandler = new ExpressionHandler(this);
     
@@ -224,3 +221,4 @@ export class Character {
     this.container.destroy();
   }
 }
+
