@@ -1,3 +1,4 @@
+import * as PIXI from 'pixi.js';
 import { config } from '../../config.js';
 
 export class Ship {
@@ -150,3 +151,4 @@ export class Ship {
     }
   }
 }
+

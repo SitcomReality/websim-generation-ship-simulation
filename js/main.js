@@ -1,3 +1,4 @@
+import * as PIXI from 'pixi.js';
 import { config } from '../config.js';
 import { Ship } from './entities/ship.js';
 import { CharacterManager } from './managers/characterManager.js';

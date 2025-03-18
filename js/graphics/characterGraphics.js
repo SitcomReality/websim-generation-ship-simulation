@@ -1,3 +1,4 @@
+import * as PIXI from 'pixi.js';
 import { config } from '../../config.js';
 
 export class CharacterGraphics {
@@ -339,3 +340,4 @@ export class CharacterGraphics {
     this.container.destroy({ children: true });
   }
 }
+
